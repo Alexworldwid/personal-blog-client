@@ -1,5 +1,5 @@
 import {Post} from "@/types";
-const BASE_URL = "http://localhost:3001";
+const BASE_URL = process.env.BACKEND_URL || "http://localhost:3001";
 
 export async function getPosts(): Promise<Post[]> {
     const response = await fetch(

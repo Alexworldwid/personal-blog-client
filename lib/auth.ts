@@ -1,17 +1,15 @@
 import { cookies } from "next/headers";
 
-const BASE_URL =
-  "http://localhost:3001";
+const BASE_URL = process.env.BACKEND_URL || "http://localhost:3001";
+
 
 
 
 export async function getCurrentUser() {
 
-  const cookieStore =
-    await cookies();
+  const cookieStore = await cookies();
 
-  const token =
-    cookieStore.get("token");
+  const token = cookieStore.get("token");
 
   const response = await fetch(
     `${BASE_URL}/auth/me`,
